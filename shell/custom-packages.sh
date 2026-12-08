@@ -46,8 +46,12 @@ CUSTOM_PACKAGES="$CUSTOM_PACKAGES easytier luci-app-easytier"
 CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-app-openlist luci-i18n-openlist-zh-cn"
 
 
+# 动态 DNS
 CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-app-ddns"
 CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-ddns-zh-cn"
+# DNSPod 服务商支持（旧版 dnspod.cn API / 腾讯云 API v3）
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES ddns-scripts-dnspod"
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES ddns-scripts-dnspod-v3"
 
 CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-app-upnp"
 CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-upnp-zh-cn"

@@ -1,0 +1,4 @@
+# 固件 overlay 文件（files/ 目录）
+# 这些文件会直接打包进固件根文件系统，必须保持原始 LF 换行符。
+# 若被转换为 CRLF，shell 脚本的 shebang（#!/bin/sh\r）将失效导致无法执行。
+files/** text eol=lf

@@ -237,4 +237,22 @@ else
     echo "Background directory not found: $BG_DIR" >>$LOGFILE
 fi
 
+# 屏蔽 LuCI「状态 → nftables」页面顶部的"检测到旧版规则"警告
+# 该警告由 luci-mod-status 的 nftables.js 中 checkLegacyRules() 渲染
+# 判定条件：iptables-save 输出中存在以 "-A " 开头的规则行
+# 本固件集成 Docker，Docker 必须借助 legacy iptables 实现容器 NAT 与端口映射，
+# 必然产生 -A 规则，因此该警告属预期行为而非故障，屏蔽以避免误导
+# 采用精确字符串替换而非整文件覆盖，以兼容 luci-mod-status 版本变动
+NFT_JS="/www/luci-static/resources/view/status/nftables.js"
+if [ -f "$NFT_JS" ]; then
+    if grep -q 'this\.checkLegacyRules(ipt, ipt6);' "$NFT_JS" 2>/dev/null; then
+        sed -i 's/this\.checkLegacyRules(ipt, ipt6);/void 0;/g' "$NFT_JS"
+        echo "LuCI legacy iptables warning disabled in nftables.js" >>$LOGFILE
+    else
+        echo "nftables.js patch skipped: pattern not found" >>$LOGFILE
+    fi
+else
+    echo "nftables.js patch skipped: file not found" >>$LOGFILE
+fi
+
 exit 0

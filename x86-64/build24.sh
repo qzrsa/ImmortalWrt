@@ -39,6 +39,14 @@ else
   ls -lah /home/build/immortalwrt/packages/
 fi
 
+# 内置修复版 uhttpd (GHSA-788h-w5m4-j5xv, CVSS 9.8)：24.10 分支官方已 EOL，
+# 使用基于 ImmortalWrt 24.10.4 x86_64 ABI 编译的 2026.11.05~93b05e0b-r1 覆盖旧版
+# 必须放在 prepare-packages.sh 之后，否则 packages/ 会被清空
+if [ -d /home/build/immortalwrt/uhttpd-fix ]; then
+    cp -v /home/build/immortalwrt/uhttpd-fix/*.ipk /home/build/immortalwrt/packages/
+    PACKAGES="$PACKAGES uhttpd uhttpd-mod-ubus"
+fi
+
 # 输出调试信息
 echo "$(date '+%Y-%m-%d %H:%M:%S') - 开始构建固件..."
 
